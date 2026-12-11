@@ -47,6 +47,12 @@ h2{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;c
 .st b{font-size:14px}
 .st.on{background:var(--ac);border-color:var(--ac);color:var(--ak)}
 .st.nx{border-color:var(--fg)}
+.st.nw{box-shadow:0 0 0 2px var(--c2)}
+.steps.iv{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.st i{font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--c2);min-height:11px}.st.on i{color:var(--ak)}
+.vt{margin:0 0 16px}.vt button{padding:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.chips button{border:1px solid var(--ln);background:none;color:var(--fg);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chips button.on{background:var(--ac);color:var(--ak);border-color:var(--ac)}
+.f3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .st:disabled{opacity:.3;cursor:default}
 .l{background:none;border:0;color:var(--mu);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 .btn{background:var(--ac);color:var(--ak);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer}
@@ -140,12 +146,12 @@ html{--g:radial-gradient(120% 80% at 85% -10%,color-mix(in srgb,var(--c1) 16%,va
 </main>
 <script>
 var K="ascent.v1";
-var DEF={set:{start:25,goal:1000000,pct:25,per:5,date:"2026-12-01"},done:0,real:{},comp:{},best:0,pal:"mono",mode:"light",tab:"today"};
+var DEF={set:{start:25,goal:1000000,pct:25,per:5,date:"2026-12-01"},done:0,real:{},comp:{},best:0,pal:"mono",mode:"light",tab:"today",view:"d",iv:{start:25,pct:3,mins:30,from:"20:00",to:"00:00",done:0,real:{}}};
 var PAL={mono:["Mono","#111111"],amber:["Amber","#b45309"],ice:["Ice","#0369a1"],crimson:["Crimson","#b91c1c"],emerald:["Emerald","#047857"],smoke:["Smoke","#7b4a2d"]};
 var RANKS=[["Recruit",0],["Private",.05],["Corporal",.15],["Sergeant",.27],["Staff Sergeant",.4],["Lieutenant",.55],["Captain",.7],["Major",.82],["Colonel",.93],["General",1]];
 var S=load(),C;
 function cl(o){return JSON.parse(JSON.stringify(o))}
-function load(){var d=cl(DEF);try{var j=JSON.parse(localStorage.getItem(K));if(j){for(var k in j)if(k!=="set")d[k]=j[k];for(var q in j.set)d.set[q]=j.set[q];}}catch(e){}return d}
+function load(){var d=cl(DEF);try{var j=JSON.parse(localStorage.getItem(K));if(j){for(var k in j)if(k!=="set")d[k]=j[k];for(var q in j.set)d.set[q]=j.set[q];if(j.iv)for(var w in j.iv)d.iv[w]=j.iv[w];}}catch(e){}return d}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function pad(n){return n<10?"0"+n:""+n}
 function todayISO(){var n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())}
@@ -160,24 +166,49 @@ function calc(){
   var dates=[],d=parse(s.date);while(wk(d))d.setUTCDate(d.getUTCDate()+1);
   while(dates.length<days){dates.push(new Date(d));do{d.setUTCDate(d.getUTCDate()+1)}while(wk(d));}
   C={f:f,total:total,days:days,dates:dates,v:function(k){return s.start*Math.pow(f,k)}};
+  var iv=S.iv,T=slots(),g=1+iv.pct/100;C.iv={T:T,v:function(k){return iv.start*Math.pow(g,k)}};
 }
+function I(){return S.view==="i"}
+function hm(t){var p=String(t).split(":");return(+p[0])*60+(+p[1]||0)}
+function tm(x){x=((x%1440)+1440)%1440;var h=Math.floor(x/60),m=x%60;return pad(h)+":"+pad(m)}
+function slots(){var i=S.iv;return Math.max(1,Math.min(96,Math.floor((((hm(i.to)-hm(i.from))+1440)%1440||1440)/i.mins)))}
+function nowSlot(){var d=new Date(),k=Math.floor((((d.getHours()*60+d.getMinutes()-hm(S.iv.from))+1440)%1440)/S.iv.mins);return k>=0&&k<C.iv.T?k+1:-1}
+function curV(){return I()?C.iv.v(S.iv.done):C.v(S.done)}
 function dayEnd(i){return Math.min((i+1)*S.set.per,C.total)}
 function daysDone(){return S.done>=C.total?C.days:Math.floor(S.done/S.set.per)}
 function sync(){var n=daysDone(),t=todayISO();for(var i=0;i<n;i++)if(!S.comp[i])S.comp[i]=t;for(var k in S.comp)if(+k>=n)delete S.comp[k];}
 function streak(){var n=daysDone();if(!n)return 0;var r=1;for(var i=n-1;i>0;i--){if(S.comp[i]<=nextTD(S.comp[i-1]))r++;else break;}
   if(todayISO()>nextTD(S.comp[n-1]))return 0;return r}
-function prog(){if(S.done<=0)return 0;return Math.min(1,Math.log(C.v(S.done)/S.set.start)/Math.log(S.set.goal/S.set.start))}
+function progD(){if(S.done<=0)return 0;return Math.min(1,Math.log(C.v(S.done)/S.set.start)/Math.log(S.set.goal/S.set.start))}
+function prog(){if(!I())return progD();var d=S.iv.done;if(d<=0)return 0;return Math.min(1,Math.log(C.iv.v(d)/S.iv.start)/Math.log(C.iv.v(C.iv.T)/S.iv.start))}
+function setDoneI(n){S.iv.done=Math.max(0,Math.min(C.iv.T,n));save();render()}
 function rank(){var p=prog(),r=0;for(var i=0;i<RANKS.length;i++)if(p>=RANKS[i][1]-1e-9)r=i;return r}
 function setDone(n){S.done=Math.max(0,Math.min(C.total,n));sync();S.best=Math.max(S.best,streak());save();render()}
-function badges(){var p=prog(),s=S.best,nd=daysDone(),beat=0;for(var k in S.real)if(S.real[k]>=C.v(dayEnd(+k)))beat++;
+function badges(){var p=progD(),s=S.best,nd=daysDone(),beat=0;for(var k in S.real)if(S.real[k]>=C.v(dayEnd(+k)))beat++;
   return[["First step","Tick your first step",S.done>=1],["First day","Complete a full day",nd>=1],["Ten steps","10 steps done",S.done>=10],["Twenty-five","25 steps done",S.done>=25],
   ["3-day streak","3 trading days in a row",s>=3],["5-day streak","5 trading days in a row",s>=5],["Halfway","Halfway to the goal",p>=.5],
   ["100x","Balance at 100 times the start",S.done>0&&C.v(S.done)>=S.set.start*100],["Beat the plan","Real balance at or above plan",beat>=1],["Mission complete","Goal reached",S.done>=C.total]]}
 function tabs(){var t=[["today","Today"],["plan","Plan"],["rank","Rank"],["set","Setup"]];
   return t.map(function(x){return'<button data-a="tab" data-v="'+x[0]+'" class="'+(S.tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")}
+function vtog(){return'<div class="seg vt"><button data-a="view" data-v="d" class="'+(I()?"":"on")+'">Days</button><button data-a="view" data-v="i" class="'+(I()?"on":"")+'">Intervals</button></div>'}
+function ivSet(){var v=S.iv,h='<div class="card"><h2>Interval settings</h2><label class="mu">Minutes per interval</label><div class="chips">';
+  [15,30,45,60,90,120].forEach(function(m){h+='<button data-a="ivm" data-v="'+m+'" class="'+(v.mins===m?"on":"")+'">'+(m<60?m+" min":m===60?"1 hour":m%60?m+" min":(m/60)+" hours")+'</button>'});
+  h+='</div><div class="f3"><div><label class="mu">Custom minutes</label><input type="number" inputmode="numeric" min="1" max="240" data-iv="mins" value="'+v.mins+'"></div><div><label class="mu">Gain % per interval</label><input type="number" inputmode="decimal" step="any" data-iv="pct" value="'+v.pct+'"></div>';
+  h+='<div><label class="mu">Session start</label><input type="time" data-iv="from" value="'+v.from+'"></div><div><label class="mu">Session end</label><input type="time" data-iv="to" value="'+v.to+'"></div><div style="grid-column:1/-1"><label class="mu">Start amount</label><input type="number" inputmode="decimal" step="any" data-iv="start" value="'+v.start+'"></div></div>';
+  return h+'<p class="mu num">'+C.iv.T+' intervals × '+v.mins+' min · '+v.from+'–'+v.to+'</p></div>'}
+function vTodayI(){
+  var v=S.iv,T=C.iv.T,D=v.done,fin=D>=T,ri=rank(),nw=nowSlot(),t0=hm(v.from),h=vtog();
+  h+='<div class="row"><span class="chip a">'+RANKS[ri][0]+'</span><span class="mu num">'+(fin?"Session complete":"Interval "+(D+1)+" of "+T)+'</span></div>';
+  h+='<div class="big num">'+fm(C.iv.v(D))+'</div>';
+  h+='<div class="bar"><i style="width:'+(prog()*100)+'%"></i></div><div class="row mu num"><span>'+fm(v.start)+'</span><span>'+Math.round(prog()*100)+'%</span><span>'+fm(C.iv.v(T))+'</span></div>';
+  h+='<div class="card"><div class="row"><b>Session '+v.from+'–'+v.to+'</b><span class="mu">'+T+' × '+v.mins+' min</span></div><div class="steps iv">';
+  for(var k=1;k<=T;k++){var on=D>=k,nx=D+1===k;h+='<button class="st'+(on?" on":"")+(nx?" nx":"")+(nw===k?" nw":"")+'" data-a="istep" data-v="'+k+'"'+(on||nx?"":" disabled")+'><span>'+tm(t0+(k-1)*v.mins)+'</span><b class="num">'+fm(C.iv.v(k))+'</b><i>'+(nw===k?"now":"")+'</i></button>'}
+  h+='</div><div class="row"><span class="mu num">'+(fin?"All intervals done":"Next target "+fm(C.iv.v(D+1)))+'</span><button class="l" data-a="iundo">Undo</button></div></div>';
+  return h+ivSet()}
 function vToday(){
+  if(I())return vTodayI();
   var s=S.set,fin=S.done>=C.total,di=Math.min(Math.floor(S.done/s.per),C.days-1),ri=rank(),lvl=1+Math.floor(xp()/100),h="";
-  h+='<div class="row"><span class="chip a">'+RANKS[ri][0]+'</span><span class="mu num">Level '+lvl+' · Streak '+streak()+'</span></div>';
+  h=vtog()+h;h+='<div class="row"><span class="chip a">'+RANKS[ri][0]+'</span><span class="mu num">Level '+lvl+' · Streak '+streak()+'</span></div>';
   h+='<div class="big num">'+fm(C.v(S.done))+'</div>';
   h+='<div class="bar"><i style="width:'+(prog()*100)+'%"></i></div><div class="row mu num"><span>'+fm(s.start)+'</span><span>'+Math.round(prog()*100)+'%</span><span>'+fm(s.goal)+'</span></div>';
   h+='<div class="card"><div class="row"><b>'+(fin?"Mission complete":ds(C.dates[di]))+'</b><span class="mu">'+(fin?"":"Day "+(di+1)+" of "+C.days)+'</span></div>';
@@ -188,7 +219,11 @@ function vToday(){
   h+='</div><div class="mu row"><span>XP '+(xp()%100)+' / 100 to level '+(lvl+1)+'</span></div><div class="bar"><i style="width:'+(xp()%100)+'%"></i></div>';
   return h}
 function xp(){return S.done*10+daysDone()*50}
-function vPlan(){var di=Math.min(Math.floor(S.done/S.set.per),C.days-1),nd=daysDone(),h='<div class="wrap"><table><thead><tr><th>Day</th><th>Date</th><th>Plan</th><th>Real</th><th>Diff</th></tr></thead><tbody>';
+function vPlanI(){var v=S.iv,T=C.iv.T,D=v.done,t0=hm(v.from),h=vtog()+'<div class="wrap"><table><thead><tr><th>Time</th><th>Plan</th><th>Real</th><th>Diff</th></tr></thead><tbody>';
+  for(var k=1;k<=T;k++){var p=C.iv.v(k),r=v.real[k],c=D>=k?"dn":(D+1===k?"cu":""),d=r!=null?r-p:null;
+    h+='<tr class="'+c+'"><td>'+tm(t0+(k-1)*v.mins)+'</td><td>'+fm(p)+'</td><td><input type="number" inputmode="decimal" step="any" data-reali="'+k+'" value="'+(r!=null?r:"")+'"></td><td class="'+(d!=null&&d>=0?"up":"")+'">'+(d==null?"":(d>=0?"+":"-")+fm(Math.abs(d)))+'</td></tr>'}
+  return h+'</tbody></table></div>'}
+function vPlan(){if(I())return vPlanI();var di=Math.min(Math.floor(S.done/S.set.per),C.days-1),nd=daysDone(),h=''+vtog()+'<div class="wrap"><table><thead><tr><th>Day</th><th>Date</th><th>Plan</th><th>Real</th><th>Diff</th></tr></thead><tbody>';
   for(var i=0;i<C.days;i++){var p=C.v(dayEnd(i)),r=S.real[i],c=i<nd?"dn":(i===di&&S.done<C.total?"cu":"");
     var d=r!=null?r-p:null;
     h+='<tr class="'+c+'"><td>'+(i+1)+'</td><td>'+ds(C.dates[i])+'</td><td>'+fm(p)+'</td><td><input type="number" inputmode="decimal" step="any" data-real="'+i+'" value="'+(r!=null?r:"")+'"></td><td class="'+(d!=null&&d>=0?"up":"")+'">'+(d==null?"":(d>=0?"+":"-")+fm(Math.abs(d)))+'</td></tr>'}
@@ -197,7 +232,7 @@ function vRank(){var ri=rank(),h='<div class="card"><h2>Ranks</h2>';
   RANKS.forEach(function(r,i){h+='<div class="rk'+(i<=ri?" ok":"")+(i===ri?" me":"")+'"><span class="p">'+(i+1)+'</span><span>'+r[0]+'</span><span class="mu" style="margin-left:auto">'+Math.round(r[1]*100)+'%</span></div>'});
   h+='</div><h2>Badges</h2><div class="bd">';
   badges().forEach(function(b){h+='<div class="b'+(b[2]?" ok":"")+'"><b>'+b[0]+'</b><span class="mu">'+b[1]+'</span></div>'});
-  return h+'</div><p class="mu">Best streak '+S.best+' · Level '+(1+Math.floor(xp()/100))+' · '+xp()+' XP</p>'}
+  return h+'</div>'+(I()?'<p class="mu">Rank follows the Intervals session. Badges track the Days challenge.</p>':'')+'<p class="mu">Best streak '+S.best+' · Level '+(1+Math.floor(xp()/100))+' · '+xp()+' XP</p>'}
 function vSet(){var s=S.set,h='<div class="card"><h2>Challenge</h2><div class="f">';
   [["start","Start amount"],["goal","Goal"],["pct","Step gain %"],["per","Steps per day"]].forEach(function(x){h+='<div><label>'+x[1]+'</label><input type="number" inputmode="decimal" step="any" data-set="'+x[0]+'" value="'+s[x[0]]+'"></div>'});
   h+='<div style="grid-column:1/-1"><label>Start date (weekends are skipped)</label><input type="date" data-set="date" value="'+s.date+'"></div></div>';
@@ -217,17 +252,26 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
   if(a==="tab"){S.tab=v;save();render();window.scrollTo(0,0)}
   else if(a==="step"){v=+v;setDone(v===S.done?v-1:v)}
   else if(a==="undo"){setDone(S.done-1)}
+  else if(a==="view"){S.view=v;save();render()}
+  else if(a==="istep"){v=+v;setDoneI(v===S.iv.done?v-1:v)}
+  else if(a==="iundo"){setDoneI(S.iv.done-1)}
+  else if(a==="ivm"){S.iv.mins=+v;calc();S.iv.done=Math.min(S.iv.done,C.iv.T);save();render()}
   else if(a==="pal"){S.pal=v;save();render()}
   else if(a==="mode"){S.mode=v;save();render()}
   else if(a==="dl"){saveOffline()}
-  else if(a==="reset"){if(confirm("Reset all progress? Settings and palette are kept.")){S.done=0;S.real={};S.comp={};S.best=0;save();render()}}});
+  else if(a==="reset"){if(confirm(I()?"Reset interval progress? Settings and palette are kept.":"Reset all progress? Settings and palette are kept.")){if(I()){S.iv.done=0;S.iv.real={}}else{S.done=0;S.real={};S.comp={};S.best=0}save();render()}}});
 document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset.reali!==undefined){if(t.value==="")delete S.iv.real[t.dataset.reali];else S.iv.real[t.dataset.reali]=parseFloat(t.value);save();render();return}
+  if(t.dataset.iv){var k=t.dataset.iv,o=S.iv[k],n=t.value;
+    if(k==="from"||k==="to"){if(!n)n=o}else{n=parseFloat(n);if(!(n>0))n=o;if(k==="mins")n=Math.max(1,Math.min(240,Math.round(n)));if(k==="pct")n=Math.min(n,500)}
+    S.iv[k]=n;calc();S.iv.done=Math.min(S.iv.done,C.iv.T);save();render();return}
   if(t.dataset.real!==undefined){if(t.value==="")delete S.real[t.dataset.real];else S.real[t.dataset.real]=parseFloat(t.value);save();render();return}
   if(t.dataset.set){var k=t.dataset.set,o=S.set[k],n=t.value;
     if(k!=="date"){n=parseFloat(n);if(!(n>0))n=o;if(k==="per")n=Math.max(1,Math.min(20,Math.round(n)));if(k==="pct")n=Math.min(n,500)}
     else if(isNaN(parse(n)))n=o;
     S.set[k]=n;if(!(S.set.goal>S.set.start)){S.set[k]=o}
     calc();S.done=Math.min(S.done,C.total);sync();save();render()}});
+setInterval(function(){var a=document.activeElement;if(I()&&S.tab==="today"&&!(a&&a.tagName==="INPUT")&&!document.hidden)render()},60000);
 var fb=document.getElementById("fb");
 fb.addEventListener("click",function(){S.mode=S.mode==="light"?"dark":"light";save();render()});
 calc();S.done=Math.min(S.done,C.total);render();
