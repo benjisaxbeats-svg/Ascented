@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="theme-color" content="#ff2d1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ascent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ASCENT — The Climb</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f1ea;--fg:#0a0a0a;--mu:#6b6862;--ln:#d6d1c6;--ac:#ff2d1a;--hi:#ffb400;--cd:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070707;--fg:#f4f1ea;--mu:#8a867e;--ln:#242424;--cd:#101010;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070707;--fg:#f4f1ea;--mu:#8a867e;--ln:#242424;--cd:#101010;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.d{font-family:Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-weight:400;line-height:.86;letter-spacing:.005em}
+#glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--x,70%) var(--y,20%),color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;mix-blend-mode:difference;color:#fff}
+header b{font:400 22px Anton,Impact,sans-serif;letter-spacing:.14em}
+header nav{display:flex;gap:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+header a,header button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;letter-spacing:inherit;text-transform:inherit}
+section{position:relative;z-index:1;padding:110px 24px;max-width:1280px;margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px}
+.kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.kick i{width:44px;height:2px;background:var(--ac)}
+.title{font-size:clamp(88px,27vw,380px);color:var(--fg);will-change:transform}
+.title span{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;transform:translateY(60%);opacity:0}
+.go .title span{transform:none;opacity:1}
+.title span:nth-child(2){transition-delay:.06s}.title span:nth-child(3){transition-delay:.12s}.title span:nth-child(4){transition-delay:.18s}.title span:nth-child(5){transition-delay:.24s}.title span:nth-child(6){transition-delay:.3s}
+.title .o{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.title .r{color:var(--ac)}
+.bal{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;margin-top:36px;border-top:1px solid var(--ln);padding-top:24px}
+.bal .n{font-size:clamp(56px,11vw,150px);color:var(--ac)}
+.bal small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.bar{height:6px;background:var(--ln);margin:26px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;color:var(--mu);font-size:13px;letter-spacing:.08em}
+.mq{position:relative;z-index:1;overflow:hidden;background:var(--ac);color:#fff;padding:14px 0;transform:rotate(-1.2deg);margin:0 -2vw}
+.mq div{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:mq 28s linear infinite;font:400 clamp(26px,4vw,46px) Anton,Impact,sans-serif;text-transform:uppercase}
+.mq span::after{content:"✦";margin-left:44px;color:var(--hi)}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2{font-size:clamp(56px,13vw,180px);margin-bottom:12px}
+.sub{color:var(--mu);max-width:520px;margin-bottom:44px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.st{background:var(--cd);border:1.5px solid var(--ln);color:var(--fg);padding:22px 16px 18px;text-align:left;cursor:pointer;font:inherit;transition:transform .25s,background .25s,border-color .25s;position:relative;overflow:hidden}
+.st .k{font:400 64px Anton,Impact,sans-serif;line-height:1;color:var(--ln);transition:color .25s}
+.st b{display:block;font:400 clamp(24px,3vw,34px) Anton,Impact,sans-serif;margin-top:10px;font-variant-numeric:tabular-nums}
+.st small{color:var(--mu);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.st:not(:disabled):hover{transform:translateY(-6px);border-color:var(--ac)}
+.st.nx{border-color:var(--fg)}
+.st.on{background:var(--ac);border-color:var(--ac);color:#fff}.st.on .k{color:rgba(255,255,255,.45)}.st.on small{color:rgba(255,255,255,.8)}
+.st:disabled{opacity:.35;cursor:default}
+.tools{display:flex;gap:22px;margin-top:26px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--fg);color:var(--bg);border:0;padding:14px 26px;font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--ac);color:#fff}
+.l{background:none;border:0;color:var(--mu);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rt{border-top:1px solid var(--ln)}
+.rt div{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ln);transition:padding .3s,color .3s;color:var(--mu)}
+.rt div:hover{padding-left:16px;color:var(--fg)}
+.rt .a{font:400 clamp(30px,6vw,76px) Anton,Impact,sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+.rt .dn{color:var(--fg)}.rt .dn .a{color:var(--ac)}.rt .cu{color:var(--fg);box-shadow:inset 4px 0 var(--ac);padding-left:18px}
+.rk{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--ln);padding:6px 0}
+.rk .a{font:400 clamp(44px,10vw,130px) Anton,Impact,sans-serif;text-transform:uppercase;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--mu);transition:all .4s}
+.rk em{font-style:normal;color:var(--mu);font-size:12px;letter-spacing:.14em;margin-left:auto}
+.rk.ok .a{color:var(--fg);-webkit-text-stroke:0}.rk.me .a{color:var(--ac)}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
+label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+input{width:100%;background:none;border:0;border-bottom:2px solid var(--ln);color:var(--fg);font:400 44px Anton,Impact,sans-serif;padding:6px 0;outline:0}
+input:focus{border-color:var(--ac)}
+footer{position:relative;z-index:1;padding:80px 24px 120px;text-align:center;color:var(--mu);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+footer .d{font-size:clamp(60px,16vw,220px);color:var(--fg);display:block;margin-bottom:20px}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:640px){header nav a{display:none}.rt div{grid-template-columns:44px 1fr auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.title span{opacity:1;transform:none}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.sw{display:flex}.sw button{background:none;border:1px solid rgba(255,255,255,.55);color:inherit;padding:7px 14px;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}.sw button+button{border-left:0}.sw .on{background:#fff;color:#000}
+input[type=time]{font-size:38px}.st.nw{box-shadow:0 0 0 3px var(--hi)}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<header><b>ASCENT</b><div class="sw"><button data-m="d" class="on">Days</button><button data-m="i">Intervals</button></div><nav><a href="#climb">Climb</a><a href="#route">Route</a><a href="#ranks">Ranks</a><a href="#setup">Setup</a><button id="th" aria-label="Toggle theme">◐</button></nav></header>
+
+<section class="hero" id="top">
+  <div class="kick"><i></i><span id="rkname">Recruit</span><span>·</span><span id="streak">Day 1</span></div>
+  <h1 class="title d" aria-label="Ascent"><span>A</span><span class="o">S</span><span>C</span><span class="r">E</span><span>N</span><span class="o">T</span></h1>
+  <div class="bal">
+    <div><small>Balance now</small><div class="n d" id="bal">25</div></div>
+    <div><small>Goal</small><div class="d" style="font-size:clamp(36px,6vw,80px)" id="goal">1,000,000</div></div>
+  </div>
+  <div class="bar"><i id="pg"></i></div>
+  <div class="row"><span id="p0">25</span><span id="pp">0%</span><span id="p1">1,000,000</span></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="climb">
+  <h2 class="d rv" id="h1">The Climb</h2>
+  <p class="sub rv" id="csub"></p>
+  <div class="steps rv" id="steps"></div>
+  <div class="tools rv"><span class="l" style="text-decoration:none" id="tgt"></span><button class="l" id="undo">Undo last step</button></div>
+</section>
+
+<section id="route">
+  <h2 class="d rv" id="h2">The Route</h2>
+  <p class="sub rv" id="rsub">Every trading day, one target. Weekends are skipped.</p>
+  <div class="rt rv" id="rt"></div>
+</section>
+
+<section id="ranks">
+  <h2 class="d rv">Ranks</h2>
+  <p class="sub rv">Earn your rank on the log-scale journey from start to goal.</p>
+  <div class="rv" id="rk"></div>
+</section>
+
+<section id="setup">
+  <h2 class="d rv">Setup</h2>
+  <div class="set rv" id="set"></div>
+  <div class="tools rv"><p class="l" style="text-decoration:none" id="plan"></p><button class="l" id="reset">Reset progress</button></div>
+</section>
+
+<footer><span class="d">Keep climbing</span>One step at a time</footer>
+
+<script>
+var K="ascent.v2",IV={start:25,pct:3,mins:30,from:"20:00",to:"00:00",v:2,done:0},S={start:25,goal:1000000,pct:25,per:5,done:0,mode:"d",iv:IV};
+var RANKS=[["Recruit",0],["Private",.05],["Corporal",.15],["Sergeant",.27],["Staff Sergeant",.4],["Lieutenant",.55],["Captain",.7],["Major",.82],["Colonel",.93],["General",1]];
+try{var j=JSON.parse(localStorage.getItem(K));if(j){var ji=j.iv;Object.assign(S,j);S.iv=Object.assign({},IV,ji);if(!ji||ji.v!==2){S.iv.from=IV.from;S.iv.to=IV.to;S.iv.v=2}}}catch(e){}
+var M=S.mode==="i"?"i":"d";
+function save(){S.mode=M;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function A(){return M==="d"?S:S.iv}
+function fm(x){return x<100?x.toFixed(2):Math.round(x).toLocaleString("en-US")}
+function hm(t){var p=String(t).split(":");return (+p[0])*60+(+p[1]||0)}
+function tm(x){x=((x%1440)+1440)%1440;var h=Math.floor(x/60),m=x%60;return(h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function slots(){var i=S.iv;return Math.max(1,Math.min(96,Math.floor((((hm(i.to)-hm(i.from))+1440)%1440||1440)/i.mins)))}
+function tot(){return M==="d"?Math.min(2000,Math.ceil(Math.log(S.goal/S.start)/Math.log(1+S.pct/100)-1e-9)):slots()}
+function v(k){return A().start*Math.pow(1+A().pct/100,k)}
+function gv(){return M==="d"?S.goal:v(tot())}
+function prog(){var d=A().done;return d<=0?0:Math.min(1,Math.log(v(d)/A().start)/Math.log(gv()/A().start))}
+function rank(){var p=prog(),r=0;RANKS.forEach(function(x,i){if(p>=x[1]-1e-9)r=i});return r}
+function dEnd(i){return Math.min((i+1)*S.per,tot())}
+function nowSlot(){var d=new Date(),k=Math.floor((((d.getHours()*60+d.getMinutes()-hm(S.iv.from))+1440)%1440)/S.iv.mins);return k>=0&&k<slots()?k+1:-1}
+var shown=S.start,raf;
+function tween(to){cancelAnimationFrame(raf);if(document.hidden){shown=to;$("bal").textContent=fm(to);return}var f=shown,t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);shown=f+(to-f)*e;$("bal").textContent=fm(shown);if(k<1)raf=requestAnimationFrame(s)})(t0)}
+function render(){
+  var a=A(),D=a.done,T=tot(),fin=D>=T,h="",I=M==="i",days=I?T:Math.ceil(T/S.per),di=Math.min(Math.floor(D/S.per),days-1),nw=I?nowSlot():-1;
+  document.querySelectorAll(".sw button").forEach(function(b){b.classList.toggle("on",b.dataset.m===M)});
+  tween(v(D));
+  $("goal").textContent=fm(gv());$("p0").textContent=fm(a.start);$("p1").textContent=fm(gv());
+  $("pg").style.width=prog()*100+"%";$("pp").textContent=Math.round(prog()*100)+"%";
+  $("rkname").textContent=RANKS[rank()][0];
+  $("streak").textContent=fin?(I?"Session complete":"Mission complete"):I?"Interval "+(D+1)+" of "+T:"Day "+(di+1)+" of "+days;
+  $("h1").textContent=I?"The Session":"The Climb";$("h2").textContent=I?"Schedule":"The Route";
+  $("rsub").textContent=I?"Every "+S.iv.mins+" minutes, one target. Gold outline marks the current time slot.":"Every trading day, one target. Weekends are skipped.";
+  $("csub").textContent=fin?(I?"Session done. Reset to run it again.":"You reached the summit. Reset to climb again."):I?"Tap each interval as you complete it, in order.":"Tap each step as you complete it. Day "+(di+1)+" of "+days+".";
+  if(I){for(var k=1;k<=T;k++){var on=D>=k,nx=D+1===k;h+='<button class="st'+(on?" on":"")+(nx?" nx":"")+(nw===k?" nw":"")+'" data-s="'+k+'"'+(on||nx?"":" disabled")+'><div class="k" style="font-size:46px">'+tm(hm(S.iv.from)+(k-1)*S.iv.mins)+'</div><b>'+fm(v(k))+'</b><small>'+(on?"Done":nw===k?"Now":"Target")+'</small></button>'}}
+  else if(!fin){var s0=di*S.per,b0=dEnd(di);for(var k=s0+1;k<=b0;k++){var on=D>=k,nx=D+1===k;h+='<button class="st'+(on?" on":"")+(nx?" nx":"")+'" data-s="'+k+'"'+(on||nx?"":" disabled")+'><div class="k">'+(k-s0)+'</div><b>'+fm(v(k))+'</b><small>'+(on?"Done":"Step")+'</small></button>'}}
+  $("steps").innerHTML=h;
+  $("tgt").textContent=fin?"":I?"Next target · "+fm(v(D+1)):"Day target · "+fm(v(dEnd(di)));
+  h="";
+  if(I){for(var k=1;k<=T;k++){var c=D>=k?"dn":(D+1===k?"cu":"");h+='<div class="'+c+'"><span>'+tm(hm(S.iv.from)+(k-1)*S.iv.mins)+'</span><span class="a">'+fm(v(k))+'</span><span>'+(c==="dn"?"✓":"")+'</span></div>'}}
+  else for(var i=0;i<days;i++){var c=Math.floor(D/S.per)>i||fin?"dn":(i===di?"cu":"");h+='<div class="'+c+'"><span>D'+(i+1)+'</span><span class="a">'+fm(v(dEnd(i)))+'</span><span>'+(c==="dn"?"✓":"")+'</span></div>'}
+  $("rt").innerHTML=h;
+  var ri=rank();h="";RANKS.forEach(function(r,i){h+='<div class="rk'+(i<=ri?" ok":"")+(i===ri?" me":"")+'"><span class="a">'+r[0]+'</span><em>'+Math.round(r[1]*100)+'%</em></div>'});$("rk").innerHTML=h;
+  $("plan").textContent=I?T+" intervals × "+S.iv.mins+" min · "+S.iv.from+"–"+S.iv.to:T+" steps · "+days+" trading days"+(T>=2000?" (capped)":"");
+}
+function setup(){var f=M==="d"?[["start","Start"],["goal","Goal"],["pct","Step gain %"],["per","Steps per day"]]:[["start","Start"],["pct","Gain % per interval"],["mins","Minutes per interval"],["from","Session start","time"],["to","Session end","time"]],h="";
+  f.forEach(function(x){h+='<div><label>'+x[1]+'</label><input type="'+(x[2]||"number")+'" '+(x[2]?"":'inputmode="decimal" step="any" ')+'data-k="'+x[0]+'" value="'+A()[x[0]]+'"></div>'});$("set").innerHTML=h}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(b&&!b.disabled){var n=+b.dataset.s;A().done=n===A().done?n-1:n;save();render();return}
+  var m=e.target.closest("[data-m]");if(m&&m.dataset.m!==M){M=m.dataset.m;save();setup();render()}});
+$("undo").onclick=function(){A().done=Math.max(0,A().done-1);save();render()};
+$("reset").onclick=function(){if(confirm("Reset progress for this page?")){A().done=0;save();render()}};
+$("set").addEventListener("change",function(e){var t=e.target,k=t.dataset.k;if(!k)return;var a=A(),o=a[k],n;
+  if(k==="from"||k==="to"){n=t.value||o}else{n=parseFloat(t.value);if(!(n>0))n=o;if(k==="per")n=Math.max(1,Math.min(20,Math.round(n)));if(k==="mins")n=Math.max(1,Math.min(240,Math.round(n)));if(k==="pct")n=Math.min(n,500)}
+  a[k]=n;if(M==="d"&&!(S.goal>S.start))a[k]=o;
+  a.done=Math.min(a.done,tot());save();setup();render()});
+$("th").onclick=function(){var r=document.documentElement,d=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=d?"light":"dark"};
+var m="";for(var q=0;q<2;q++)RANKS.forEach(function(r){m+="<span>"+r[0]+"</span>"});$("mq").innerHTML=m;
+window.addEventListener("pointermove",function(e){var g=$("glow").style;g.setProperty("--x",e.clientX+"px");g.setProperty("--y",e.clientY+"px")});
+window.addEventListener("scroll",function(){var t=document.querySelector(".title");if(t)t.style.transform="translateY("+Math.min(scrollY*.18,120)+"px)"},{passive:true});
+var rvs=document.querySelectorAll(".rv");
+function showAll(){rvs.forEach(function(el){el.classList.add("in")})}
+try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});rvs.forEach(function(el){io.observe(el)});setTimeout(showAll,4000)}catch(e){showAll()}
+setInterval(function(){if(M==="i")render()},60000);
+shown=v(A().done);setup();render();setTimeout(function(){document.body.classList.add("go")},30);
+if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){})});
+</script>
+</body>
+</html>
